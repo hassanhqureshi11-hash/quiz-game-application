@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Game</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lottie -->
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.5/dist/dotlottie-wc.js" type="module"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .info-cards {
+      margin-bottom: 10px; /* Further reduced space below the info cards to move the start button higher up, closer to the content for better visual balance */
+    }
+    #result-screen .result-icons {
+      margin-bottom: 15px; /* Added slight margin below result icons to move the play again button a bit higher from the bottom for better visual balance */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Particle Background -->
+  <div id="particles-js"></div>
+
+  <div class="quiz-container">
+    
+    <!-- Start Screen -->
+    <div class="screen start-screen" id="start-screen">
+      <dotlottie-wc 
+        src="https://lottie.host/a7aa29e4-333b-4e6a-b7a0-5f473856a4c1/thnhdDsuC8.lottie"
+        style="width: 200px; height: 200px; margin: 0 auto;"
+        autoplay loop>
+      </dotlottie-wc>
+
+      <h1>Quiz Game</h1>
+      <p>Test your web dev knowledge!</p>
+
+      <div class="info-cards">
+        <div class="card">
+          <dotlottie-wc src="https://lottie.host/ae89c35a-6361-4948-acdd-8ca7b60a1f92/QX24yEIDnE.lottie"
+            style="width: 110px; height: 110px;" autoplay loop></dotlottie-wc>
+          <h3>10 Questions</h3>
+          <p>Multiple choice</p>
+        </div>
+        <div class="card">
+          <dotlottie-wc src="https://lottie.host/4975ddcc-3226-49e4-84da-459ee7cb517b/frJgvNMz6Y.lottie"
+            style="width: 115px; height: 115px;" autoplay loop></dotlottie-wc>
+          <h3>30 Seconds</h3>
+          <p>Per question</p>
+        </div>
+        <div class="card">
+          <dotlottie-wc src="https://lottie.host/3f254978-0d57-42d3-838e-b297b2345959/GT8PMMWNKt.lottie"
+            style="width: 110px; height: 110px;" autoplay loop></dotlottie-wc>
+          <h3>Score</h3>
+          <p>Percentage</p>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div class="screen quiz-screen hidden" id="quiz-screen">
+      <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="question-counter" id="question-counter">Question 1 of 10</p>
+
+      <div class="question-container">
+        <h2 id="question-text">Question loading...</h2>
+        <ul id="options-list" class="options-list"></ul>
+      </div>
+
+      <div class="quiz-footer">
+        <p id="timer"><span>30s</span></p>
+        <button id="next-btn" class="btn" disabled>Next</button>
+      </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div class="screen result-screen hidden" id="result-screen">
+      <!-- Lottie animation (kept from your original code) -->
+      <dotlottie-wc 
+        src="https://lottie.host/d50b8942-abf7-418c-85c9-b8526c79b896/mkEvR5zROr.lottie"
+        style="width: 450px; height: 300px; margin: 0 auto;"
+        autoplay loop>
+      </dotlottie-wc>
+
+      <h2>Quiz Complete!</h2>
+      <p id="message">Amazing effort!</p>
+
+      <h1 id="score-percentage">0%</h1>
+      <p>Your Score</p>
+
+      <!-- Correct / Incorrect Icons (aligned like your first design) -->
+      <div class="result-icons">
+        <div class="result-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Correct">
+          <div class="icon-text">
+            <span id="correct-count">0</span> <span style="color: #16a34a;">Correct</span>
+          </div>
+        </div>
+        <div class="result-icon">
+          <img src="https://cdn-icons-png.flaticon.com/512/463/463612.png" alt="Incorrect">
+          <div class="icon-text">
+            <span id="incorrect-count">0</span> <span style="color: #dc2626;">Incorrect</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="play-again-btn" class="btn">Play Again</button>
+    </div>
+  </div>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

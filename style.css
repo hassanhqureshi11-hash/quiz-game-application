@@ -1,0 +1,300 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #0f0c29;
+  background: linear-gradient(to right, #302b63, #0f0c29);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+#particles-js {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+/* Responsive Container */
+.quiz-container {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.4s ease;
+}
+
+.quiz-container:hover {
+  transform: translateY(-5px);
+}
+
+.hidden { display: none; }
+.screen { animation: fadeIn 0.6s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress Bar */
+.progress-container {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.question-counter {
+  color: #555;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  font-size: clamp(0.9rem, 2.5vw, 0.95rem);
+}
+
+/* Typography */
+h1 { 
+  color: #1e40af; 
+  font-size: clamp(1.8rem, 5vw, 2.4rem); 
+  margin: 1rem 0; 
+}
+h2 { 
+  color: #111; 
+  font-weight: 600; 
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  margin-bottom: 1.5rem;
+}
+p { 
+  color: #444; 
+  line-height: 1.6; 
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  margin-bottom: 1rem;
+}
+
+/* Info Cards */
+.info-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin: 2rem 0 1rem 0; /* Reduced bottom margin to move start button higher */
+  justify-content: center;
+}
+
+.card {
+  flex: 1 1 100px;
+  background: #f8faff;
+  padding: 1.2rem;
+  border-radius: 16px;
+  transition: 0.3s;
+  border: 1px solid #e0e7ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card:hover {
+  background: #e0e7ff;
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.15);
+}
+
+.card dotlottie-wc {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 0.5rem;
+}
+
+/* Buttons */
+.btn {
+  background: #1d4ed8;
+  color: white;
+  padding: 0.8rem 1.8rem;
+  border: none;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+  margin-top: 0.5rem;
+}
+
+.btn:hover:not(:disabled) {
+  background: #1e40af;
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.3);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Options List */
+.options-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.options-list li {
+  background: #f8faff;
+  margin: 0.8rem 0;
+  padding: 1.2rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  font-weight: 500;
+  user-select: none;
+  text-align: left;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+.options-list li:hover {
+  background: #e0e7ff;
+  border-color: #3b82f6;
+}
+
+.correct {
+  background: #16a34a !important;
+  color: white !important;
+  border-color: #15803d !important;
+  transform: scale(1.03);
+}
+
+.incorrect {
+  background: #dc2626 !important;
+  color: white !important;
+  border-color: #b91c1c !important;
+}
+
+/* Quiz Footer */
+.quiz-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+#timer {
+  font-weight: 700;
+  color: #1d4ed8;
+  font-size: clamp(1rem, 3vw, 1.1rem);
+}
+
+/* Result Screen */
+#score-percentage {
+  font-size: clamp(3rem, 10vw, 4rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0.5rem 0;
+}
+
+.result-icons {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin: 2rem 0 1rem 0; /* Reduced bottom margin to move play again button higher */
+  flex-wrap: wrap;
+}
+
+/* Align numbers under icons like your first design */
+.result-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 600;
+  color: #444;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  gap: 0.5rem;
+}
+
+.icon-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.icon-text span {
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #1d4ed8;
+}
+
+.result-icon img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* Responsive Lottie on Result */
+#result-screen dotlottie-wc {
+  width: clamp(200px, 60vw, 480px);
+  height: auto;
+  max-height: 300px;
+  margin-bottom: 1rem;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+  .quiz-container {
+    padding: 1.5rem;
+    border-radius: 18px;
+  }
+
+  .info-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .quiz-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .result-icons {
+    gap: 1.5rem;
+  }
+}
